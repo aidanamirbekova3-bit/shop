@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Удаление</title></head><body>
+<h1>Удалить "{{ product.title }}"?</h1>
+<form method="post">{% csrf_token %}
+<button type="submit">Да, удалить</button>
+<a href="{% url 'seller_dashboard' %}">Отмена</a>
+</form>
+</body></html>

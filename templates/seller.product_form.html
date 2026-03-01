@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport"content="width=device-width,initial-scale=1">
+<title>{% if is_edit %}Редактировать{% else %}Добавить{% endif %} товар</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--accent:#7c3aed;--muted:#6b7280;font-family:Inter,Arial}
+body{margin:0;padding:24px;background:var(--bg);color:#111}
+.container{max-width:980px;margin:0 auto}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+.form-grid{display:grid;grid-template-columns:1fr 320px;gap:16px}
+.form-row{margin-bottom:12px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input,textarea,select{width:100%;padding:10px;border:1px solid #e6e6ef;border-radius:8px}
+button{background:linear-gradient(90deg,var(--accent),#06b6d4);border:0;color:white;padding:12px 16px;border-radius:8px;font-weight:800;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>{% if is_edit %}Редактировать{% else %}Добавить{% endif %} товар</h1>
+    <a href="{% url 'seller_dashboard' %}" style="color:var(--muted);text-decoration:none">← Кабинет</a>
+  </div>
+
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="form-grid">
+        <div>
+          {{ form.non_field_errors }}
+          <div class="form-row"><label>Название</label>{{ form.title }}</div>
+          <div class="form-row"><label>Артикул</label>{{ form.article }}</div>
+          <div class="form-row"><label>Описание</label>{{ form.description }}</div>
+          <div class="form-row"><label>Категория</label>{{ form.category }}</div>
+          <div class="form-row"><label>Подкатегория</label>{{ form.subcategory }}</div>
+        </div>
+
+        <div>
+          <div class="form-row"><label>Цена</label>{{ form.price }}</div>
+          <div class="form-row"><label>Скидка (%)</label>{{ form.discount_percent }}</div>
+          <div class="form-row"><label>Активен</label>{{ form.is_active }}</div>
+
+          <h4 class="small" style="margin-top:12px">Изображения</h4>
+          {{ img_formset.management_form }}
+          {% for f in img_formset %}
+            <div class="form-row">{{ f.image }} {% if f.instance.pk %}<div class="small">Текущее: <img src="{{ f.instance.image.url }}" style="height:40px"></div>{% endif %} </div>
+          {% endfor %}
+
+          <h4 class="small" style="margin-top:12px">Характеристики</h4>
+          {{ spec_formset.management_form }}
+          {% for f in spec_formset %}
+            <div class="form-row">{{ f.key }} {{ f.value }}</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div style="margin-top:16px;text-align:right">
+        <button type="submit">{% if is_edit %}Сохранить{% else %}Создать{% endif %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

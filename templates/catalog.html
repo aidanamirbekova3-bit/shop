@@ -1,0 +1,31 @@
+<div class="grid">
+    {% for product in products %}
+        <div class="card">
+            <a href="#">
+                <div class="img-wrap">
+                    {% if product.images.first %}
+                        <img src="{{ product.images.first.image.url }}" alt="{{ product.title }}">
+                    {% else %}
+                        <img src="/static/no-photo.png" alt="">
+                    {% endif %}
+                </div>
+
+                <div class="meta">
+                    <div class="title">{{ product.title }}</div>
+                    <div class="price">{{ product.final_price }} сом</div>
+                </div>
+
+                <div class="tags">
+                    <div class="tag">{{ product.category.name }}</div>
+                    {% if product.subcategory %}
+                        <div class="tag">{{ product.subcategory.name }}</div>
+                    {% endif %}
+                </div>
+            </a>
+        </div>
+    {% endfor %}
+</div>
+<form action="{% url 'add_to_cart' product.pk %}" method="post">
+  {% csrf_token %}
+  <button type="submit">В корзину</button>
+</form>
